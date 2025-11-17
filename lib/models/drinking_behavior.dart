@@ -1,14 +1,23 @@
+/// A class that represents the user's drinking behavior.
 class DrinkingBehavior {
+  /// The number of drinks the user consumes per week.
   final int drinksPerWeek;
+
+  /// The average price of a drink.
   final double pricePerDrink;
+
+  /// The occasions on which the user drinks.
   final List<String> occasions;
 
+  /// Creates a new instance of the [DrinkingBehavior] class.
   const DrinkingBehavior({
     required this.drinksPerWeek,
     required this.pricePerDrink,
     required this.occasions,
   });
 
+  /// Creates a new instance of the [DrinkingBehavior] class with the specified
+  /// properties, and the aformentioned properties as a fallback.
   DrinkingBehavior copyWith({
     int? drinksPerWeek,
     double? pricePerDrink,
