@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// A screen that allows the user to track their savings.
 class TrackerScreen extends StatefulWidget {
+  /// The number of drinks the user consumes per week.
   final int weeklyDrinks;
+
+  /// The average price of a drink.
   final double pricePerDrink;
 
+  /// Creates a new instance of the [TrackerScreen].
   const TrackerScreen({
     super.key,
     required this.weeklyDrinks,
@@ -16,7 +21,10 @@ class TrackerScreen extends StatefulWidget {
 }
 
 class _TrackerScreenState extends State<TrackerScreen> {
+  // The controller for the savings input field.
   final TextEditingController _inputController = TextEditingController();
+
+  // The total amount of money saved.
   double _totalSaved = 0.0;
 
   @override
@@ -25,6 +33,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
     super.dispose();
   }
 
+  /// Adds the amount entered in the input field to the total savings.
   void _addSavings() {
     final inputText = _inputController.text.trim();
     if (inputText.isEmpty) return;

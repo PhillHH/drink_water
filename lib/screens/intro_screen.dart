@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import '../models/drinking_behavior.dart';
 import 'tracker_screen.dart';
 
+/// A screen that allows the user to reflect on their drinking behavior.
 class IntroScreen extends StatefulWidget {
+  /// Creates a new instance of the [IntroScreen].
   const IntroScreen({super.key});
 
   @override
@@ -11,10 +13,16 @@ class IntroScreen extends StatefulWidget {
 }
 
 class _IntroScreenState extends State<IntroScreen> {
+  // The number of drinks the user consumes per week.
   double _drinksPerWeek = 0;
+
+  // The controller for the price per drink text field.
   final TextEditingController _priceController = TextEditingController();
+
+  // The occasions on which the user drinks.
   final Set<String> _selectedOccasions = <String>{};
 
+  // The available occasions to choose from.
   final List<String> _availableOccasions = [
     'Party',
     'Date',
@@ -24,6 +32,7 @@ class _IntroScreenState extends State<IntroScreen> {
     'Bei Stress',
   ];
 
+  // The user's saved drinking behavior.
   DrinkingBehavior? _savedBehavior;
 
   @override
@@ -32,6 +41,7 @@ class _IntroScreenState extends State<IntroScreen> {
     super.dispose();
   }
 
+  /// Saves the user's drinking behavior and navigates to the tracker screen.
   void _saveBehaviorAndContinue() {
     final priceText = _priceController.text.replaceAll(',', '.');
     final price = double.tryParse(priceText) ?? 0.0;

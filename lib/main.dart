@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'screens/intro_screen.dart';
 
+/// The main entry point for the application.
 void main() {
   runApp(const MyApp());
 }
 
+/// The root widget of the application.
 class MyApp extends StatelessWidget {
+  /// Creates the root widget of the application.
   const MyApp({super.key});
 
   @override
